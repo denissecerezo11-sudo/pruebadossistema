@@ -1,0 +1,4 @@
+<?php require 'includes/config.php'; $mysqli->select_db($db_name); $res = $mysqli->query('SELECT e.*, p.name as product FROM entries e LEFT JOIN products p ON p.id=e.product_id ORDER BY e.id DESC'); require 'includes/header.php'; ?>
+<div class='d-flex justify-content-between mb-2'><h3>Entradas</h3><div><a class='btn btn-outline-secondary' href='report_entries.php' target='_blank'>PDF</a> <a class='btn btn-outline-secondary' href='export_entries_csv.php'>Excel</a></div></div>
+<table class='table'><thead><tr><th>ID</th><th>Producto</th><th>Cantidad</th><th>Nota</th><th>Fecha</th></tr></thead><tbody><?php while($r=$res->fetch_assoc()): ?><tr><td><?=$r['id']?></td><td><?=htmlspecialchars($r['product'])?></td><td><?=$r['qty']?></td><td><?=htmlspecialchars($r['note'])?></td><td><?=$r['created_at']?></td></tr><?php endwhile; ?></tbody></table>
+<?php require 'includes/footer.php'; ?>
